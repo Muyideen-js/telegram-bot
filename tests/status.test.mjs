@@ -21,7 +21,7 @@ import {
 } from "../dist/status.js";
 
 const config = {
-  botToken: "123456789:AA-super-secret-token",
+  botToken: "123456789" + ":AA-super-secret-token",
   chatId: "-1001234567890",
   marketContractId: "CDV6JXIJCALSXQELCS6YUEWJWG5DFXQK5PJ5I7MWI6KVMQJBC5DLPKZI",
   squadContractId: "CBPGVXHXLULUBVZ24D6XNSUX7NH45HYXGWHAJFWTBHXYNO72KDRKCDFY",

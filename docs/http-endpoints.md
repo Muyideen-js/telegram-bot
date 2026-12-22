@@ -429,7 +429,7 @@ curl -s http://127.0.0.1:8787/atom
   <updated>2026-11-20T12:00:00.000Z</updated>
   <entry>
     <title type="text">mimir-market: claim_created</title>
-    <id>tag:mimir,event:Test%20SDF%20Network%20%3B%20September%202015:CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB:1234-0</id>
+    <id>tag:mimir,event:Test%20SDF%20Network%20%3B%20September%202015:CONTRACT_ID:1234-0</id>
     <updated>2026-11-20T12:00:00.000Z</updated>
     <link rel="alternate" type="text/html" href="https://stellar.expert/explorer/testnet/tx/abc"/>
     <content type="text">Claim #7 created in crypto</content>

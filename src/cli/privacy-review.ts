@@ -3,6 +3,11 @@ import { parseArgs } from "node:util";
 
 import { isDirectExecution } from "../cli.js";
 import { redactText } from "../redact.js";
+import {
+  bearerTokenPattern,
+  stellarSecretSeedPattern,
+  telegramBotTokenPattern,
+} from "../secret-detectors.js";
 
 /** Categories of finding produced by the privacy review. */
 export type PrivacyFindingKind = "telegram_chat_id" | "telegram_bot_token" | "secret_strkey" | "url_credential" | "bearer_token" | "credential_assignment";
@@ -34,11 +39,12 @@ interface DetectorRule {
  * `reviewText`), not per line.
  */
 const DETECTORS: readonly DetectorRule[] = [
-  { kind: "telegram_bot_token", pattern: /(?<![A-Za-z0-9_-])\d{6,}:[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])/ },
-  { kind: "secret_strkey", pattern: /\bS[A-Z2-7]{55}\b/ },
+  // Shared with the secret scanner and redaction (src/secret-detectors.js).
+  { kind: "telegram_bot_token", pattern: telegramBotTokenPattern("") },
+  { kind: "secret_strkey", pattern: stellarSecretSeedPattern("") },
   { kind: "telegram_chat_id", pattern: /(?<![\w-])-100\d{7,}(?!\d)/ },
   { kind: "url_credential", pattern: /\bhttps?:\/\/[^/\s:@]+:[^/\s@]+@/i },
-  { kind: "bearer_token", pattern: /\bBearer\s+[A-Za-z0-9._+/=-]{8,}/i },
+  { kind: "bearer_token", pattern: bearerTokenPattern("") },
   {
     kind: "credential_assignment",
     pattern: /\b[A-Za-z0-9_]*(?:token|secret|password|authorization)[A-Za-z0-9_]*\s*[:=]\s*\S{8,}/i,

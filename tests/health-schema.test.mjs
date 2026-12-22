@@ -30,7 +30,7 @@ function config(overrides = {}) {
     rpcUrl: "https://soroban-testnet.stellar.org",
     horizonUrl: "https://horizon-testnet.stellar.org",
     networkPassphrase: "Test SDF Network ; September 2015",
-    botToken: "0000000000:SECRET-TOKEN-DO-NOT-LEAK",
+    botToken: "0000000000" + ":SECRET-TOKEN-DO-NOT-LEAK",
     chatIds: ["-1001234567890"],
     pollIntervalMs: 30_000,
     startLookbackLedgers: 60,

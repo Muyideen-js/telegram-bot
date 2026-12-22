@@ -174,7 +174,9 @@ The REPL context is preloaded with:
   (`npm run scan:secrets`, `npm run typecheck`, `npm test`, and the mock drills
   when relevant), and any deployment or configuration impact.
 - Never commit a real `BOT_TOKEN`, chat id, private key, payment proof, or a live
-  `data/cursor.json`. Examples use placeholders such as `0000000000:SECRET-TOKEN-DO-NOT-LEAK`.
+  `data/cursor.json`. Examples use placeholders built at runtime, such as
+  `"0000000000" + ":SECRET-TOKEN-DO-NOT-LEAK"`, so the repository's own secret scan
+  (`npm run scan:secrets`) stays clean.
 - Keep tests and docs consistent with the behavior they describe; a behavior change
   updates its test and, where the operator surface changes, the README.
 

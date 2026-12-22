@@ -20,7 +20,7 @@ function baseConfig(overrides = {}) {
     explorerBaseUrl: "https://stellar.expert/explorer/testnet",
     marketContractVersion: "v1",
     squadContractVersion: "v1",
-    botToken: "0000000000:SECRET-TOKEN-DO-NOT-LEAK",
+    botToken: "0000000000" + ":SECRET-TOKEN-DO-NOT-LEAK",
     chatId: "-1001234567890",
     operatorTelegramUserId: null,
     pollIntervalMs: 30_000,

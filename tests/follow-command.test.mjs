@@ -61,7 +61,7 @@ function makeDeps(followStore) {
     config: {
       allowedChatIds: [],
       operatorTelegramUserId: null,
-      botToken: '123456789:TEST-ONLY-TOKEN-NEVER-USE',
+      botToken: '123456789' + ':TEST-ONLY-TOKEN-NEVER-USE',
     },
     status: () => ({}),
     pause: () => 'paused',

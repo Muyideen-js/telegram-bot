@@ -172,11 +172,19 @@ test("the repo itself scans clean (regression guard)", async () => {
 
 // ── Boundary: pattern edges ──────────────────────────────────────────────────
 
-test("34-char secret part is under the token boundary, 35+ matches", () => {
-  const short = ["123456789:AA", "x".repeat(32)].join(""); // 34 after colon
-  const long = ["123456789:AA", "x".repeat(33)].join(""); // 35 after colon
+// The scanner shares its bot-token shape with the redactor (issue #1362):
+// a 6+ digit id and a 20+ character secret.
+test("19-char secret part is under the token boundary, 20+ matches", () => {
+  const short = ["123456789:AA", "x".repeat(17)].join(""); // 19 after colon
+  const long = ["123456789:AA", "x".repeat(18)].join(""); // 20 after colon
   assert.deepEqual(scanText("x.ts", short), []);
   assert.equal(scanText("x.ts", long).length, 1);
+});
+
+test("5-digit bot id is under the token boundary, 6+ matches", () => {
+  const secret = ":AA" + "x".repeat(33);
+  assert.deepEqual(scanText("x.ts", "12345" + secret), []);
+  assert.equal(scanText("x.ts", "123456" + secret).length, 1);
 });
 
 test("55-char S-prefix body is under the seed boundary, 56 matches", () => {
